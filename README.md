@@ -1,20 +1,25 @@
-# When Does Prompt Structure Matter? A Multi-Model Evaluation of Synthetic Survey Respondents
+# Narrative or Structured Personas? Neither Beats a Simple Regression for Synthetic Survey Respondents
 
 Replication materials for the paper of the same name (*Survey Practice*, Special Issue on Artificial Intelligence
-Assisted Surveys; full citation to be added on publication). The study asks whether the way respondent information
-is written into a prompt changes how well LLM-based synthetic respondents reproduce human survey answers. It uses
+Assisted Surveys; full citation to be added on publication). The study asks whether language models given narrative or structured descriptions of respondents predict individual
+answers better than a simple regression on the same attributes, and whether the format of the description matters. It uses
 7,526 matched person-wave records (6,027 distinct people) from the ANES 2016/2020 cumulative file (the ground truth of
 Bisbee et al. 2024), eleven feeling thermometers, and four models (Claude Haiku 4.5, Ministral 3B, Qwen3 32B,
 GPT-OSS-120B).
 
 Prompt conditions (same facts, same questions; only the respondent block changes):
 
-| Condition | Respondent information | Respondents |
-|---|---|---|
-| A | none (question template only) | 7,526 |
-| B | eleven attributes plus country, as a narrative persona | 7,526 |
-| C | the same facts in the same order, one labelled field per line | 7,526 |
-| D | B with party identification and ideology mirrored (Democrat/Republican respondents) | 5,115 |
+| Code | Name in the paper | Respondent information | Respondents |
+|---|---|---|---|
+| A | no persona | none (question template only) | 7,526 |
+| B | narrative | eleven attributes plus country, as a narrative persona | 7,526 |
+| C | structured | the same facts in the same order, one labelled field per line | 7,526 |
+| D | party-and-ideology-flipped | B with party identification and ideology flipped (Democrat/Republican respondents) | 5,115 |
+
+The paper and its Supplement use the descriptive names; the data files, scripts and results keep the codes A–D and the
+term "mirror" (for example `a6_mirror.py`), which means the same as "flip" in the paper. Column names in `results/`
+(for example `mae`, `icc1`) are the raw names; the Supplement tables show them as readable headers ("MAE (points)",
+"Consistency (ICC)").
 
 Design blocks per model (32,693 calls, 130,772 in total): `full` (draw 0, A/B/C for everyone, D for partisans),
 `cons` (four more identical draws for a fixed stratified subsample of 250 partisans, A–D) and `rev` (the same subsample

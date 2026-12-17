@@ -1,5 +1,7 @@
 # Analysis pipeline
 
+Naming: conditions A/B/C/D are called no persona / narrative / structured / party-and-ideology-flipped in the paper, and "mirror" here is "flip" in the paper.
+
 Everything here reads `../data/` (`calls.csv`, `respondents.csv`, `human_benchmark.csv`, `subsample_250.json`). Nothing calls an API.
 Run: `python3 run_all.py --b 1000` (writes `../results/`). Tests with synthetic ground truth: `python3 tests/test_pipeline.py`.
 
