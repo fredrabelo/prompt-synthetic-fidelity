@@ -1,8 +1,9 @@
-# Narrative or Structured Personas? Neither Beats a Simple Regression for Synthetic Survey Respondents
+# Does Prompt Structure Matter? A Multi-Model Comparison of Synthetic Survey Responses
 
 Replication materials for the paper of the same name (*Survey Practice*, Special Issue on Artificial Intelligence
-Assisted Surveys; full citation to be added on publication). The study asks whether language models given narrative or structured descriptions of respondents predict individual
-answers better than a simple regression on the same attributes, and whether the format of the description matters. It uses
+Assisted Surveys; full citation to be added on publication). The study asks whether presenting a respondent's attributes as a narrative or as structured fields changes how
+accurately language models predict individual answers, and how close either format comes to a simple regression on the
+same attributes. It uses
 7,526 matched person-wave records (6,027 distinct people) from the ANES 2016/2020 cumulative file (the ground truth of
 Bisbee et al. 2024), eleven feeling thermometers, and four models (Claude Haiku 4.5, Ministral 3B, Qwen3 32B,
 GPT-OSS-120B).
